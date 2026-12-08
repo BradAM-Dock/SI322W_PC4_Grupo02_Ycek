@@ -1,0 +1,22 @@
+digraph G { rankdir=TB; nodesep=0.25; ranksep=0.35; pad=0.2; newrank=true;
+  node [fontname="Liberation Sans", fontsize=11, shape=box, style="rounded,filled", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#4A4F57", arrowsize=0.7];
+  subgraph cluster_b { label="Negocio (B)"; fontname="Liberation Sans"; fontsize=13; style="rounded"; color="#1F3864";
+    b1 [label="Pedido u orden\ndel dueño", fillcolor="#F2F4F7"]; b2 [label="Abastecimiento\n(importación y local)", fillcolor="#F2F4F7"];
+    b3 [label="Peletizado y\nalmacén intermedio", fillcolor="#F2F4F7"]; b4 [label="Extrusión, calibración\ny reciclaje", fillcolor="#F2F4F7"];
+    b5 [label="APT y despacho", fillcolor="#F2F4F7"]; b6 [label="Costos y\ncontabilidad", fillcolor="#F2F4F7"]; }
+  subgraph cluster_d { label="Datos (D)"; fontname="Liberation Sans"; fontsize=13; style="rounded"; color="#1F3864";
+    d1 [label="Hoja de producción\n(D-03 a D-05)", fillcolor="#FFF2CC"]; d2 [label="Kardex con cuenta\n(D-09, D-16)", fillcolor="#FFF2CC"];
+    d3 [label="Lote de MP e\nimportado (D-06, D-13)", fillcolor="#FFF2CC"]; d4 [label="Pedido y orden\n(D-01, D-02)", fillcolor="#FFF2CC"];
+    d5 [label="Consolidado\n(D-17)", fillcolor="#FFF2CC"]; }
+  subgraph cluster_a { label="Aplicaciones (A)"; fontname="Liberation Sans"; fontsize=13; style="rounded"; color="#1F3864";
+    a1 [label="SICOB (objetivo)\nfuente oficial de hojas,\nrecepciones y lotes", fillcolor="#E8EEF8", color="#1F3864", penwidth=2];
+    a2 [label="Contasis (se mantiene)\nKardex valorizado y costos", fillcolor="#F2F4F7"];
+    a3 [label="Papel, Excel y Drive\n(actual; contingencia)", fillcolor="#FDECEC", color="#B71C1C"]; }
+  subgraph cluster_t { label="Tecnología (T)"; fontname="Liberation Sans"; fontsize=13; style="rounded"; color="#1F3864";
+    t1 [label="PC y red de oficina\n(actual)", fillcolor="#F2F4F7"]; t2 [label="Acceso en planta, almacenes\ny turno noche (G-T-01, por relevar)", fillcolor="#FFF2CC", color="#8D6E00"]; }
+  b3 -> d1; b4 -> d1; b2 -> d3; b5 -> d2; b1 -> d4; b6 -> d5;
+  d1 -> a1; d2 -> a1; d3 -> a1; d4 -> a1; d5 -> a1;
+  a1 -> a2 [label="IF-01 archivo"]; a3 -> a1 [label="carga en contingencia", style=dashed];
+  a1 -> t1; a1 -> t2 [style=dashed];
+}

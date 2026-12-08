@@ -1,0 +1,56 @@
+
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.14; ranksep=1.3; pad=0.2;
+  node [fontname="Liberation Sans", fontsize=12];
+  edge [fontname="Liberation Sans", fontsize=10, color="#4A4F57", arrowhead=none];
+  node [shape=box, style="filled", fillcolor="#F2F4F7", color="#5F6368", width=2.3];
+  a_op [label="Operario /\nAsistente de Producción"];
+  a_rt [label="Responsable de turno /\nJefatura de Planta"];
+  a_jp [label="Jefe de Planta"];
+  a_ge [label="Gerente (dueño)"];
+  a_co [label="Analista de Costos"];
+  a_cn [label="Contador"];
+  a_al [label="Jefe de Almacén /\nAsistente de APT"];
+  a_su [label="Suplente autorizado"];
+  a_pe [label="Asistente del\nAlmacén de Peletizado"];
+  a_ve [label="Vendedor\n(Ventas y Despacho)"];
+  ctx [label="«sistema externo»\nContasis", shape=box, style="filled", fillcolor="#FFF2CC", color="#8D6E00"];
+  {rank=same; a_op -> a_rt -> a_jp -> a_ge -> a_co -> ctx -> a_cn -> a_al -> a_su -> a_pe -> a_ve [style=invis];}
+  subgraph cluster_s { label="Frontera del SoI: SICOB"; fontname="Liberation Sans"; fontsize=15; style="rounded"; color="#1F3864"; penwidth=2.2;
+    node [shape=ellipse, style="filled", fillcolor="#E8EEF8", color="#1F3864", width=3.2];
+    cu01 [label="CU-01 Registrar la hoja\nde producción del turno"];
+    cu02 [label="CU-02 Firmar la hoja y\navisar pendientes"];
+    cu07 [label="CU-07 Registrar calibración,\nconformidad y reingreso"];
+    cu09 [label="CU-09 Registrar la\norden de trabajo"];
+    cu11 [label="CU-11 Consultar\nKPI-01 y KPI-10"];
+    cu06 [label="CU-06 Consolidar las hojas\npor etapa para Costos"];
+    cu12 [label="CU-12 Consultar el estado\nde las guías de MP"];
+    cu03 [label="CU-03 Recibir bobinas en el\nAPT y confirmar ingreso"];
+    cu04 [label="CU-04 Registrar y conciliar\nla materia prima por lote"];
+    cu05 [label="CU-05 Conciliar Kardex\ncon conteo físico"];
+    cu14 [label="CU-14 Registrar el ingreso\nde un lote importado"];
+    cu13 [label="CU-13 Registrar movimientos\ndel almacén de peletizado"];
+    cu10 [label="CU-10 Despachar y\ncerrar el pedido"];
+    cu08 [label="CU-08 Registrar pedido y\nconsultar disponibilidad"];
+    {rank=same; cu01 -> cu02 -> cu07 -> cu09 -> cu11 -> cu06 -> cu12 -> cu03 -> cu04 -> cu05 -> cu14 -> cu13 -> cu10 -> cu08 [style=invis];}
+    inc [label="Validar campos y\ncuadre de kilos (R2, R8)", style="filled,dashed", width=2.6];
+    ext2 [label="Registrar reingreso\na reciclaje (R10)", style="filled,dashed", width=2.6];
+    ext1 [label="Registrar recepción\npendiente de parte", style="filled,dashed", width=2.6];
+    sp1 [style=invis, label="", width=2.6, height=1.8];
+    {rank=same; inc -> ext2 -> sp1 -> ext1 [style=invis];}
+  }
+  a_op -> cu01;
+  a_rt -> cu02;
+  a_jp -> cu07; a_jp -> cu09;
+  a_ge -> cu09; a_ge -> cu11;
+  a_co -> cu11; a_co -> cu06;
+  a_cn -> cu12;
+  a_al -> cu03; a_al -> cu04; a_al -> cu05; a_al -> cu14; a_al -> cu10;
+  a_su -> cu14;
+  a_pe -> cu13;
+  a_ve -> cu10; a_ve -> cu08;
+  ctx -> cu06;
+  cu01 -> inc [style=dashed, arrowhead=vee, label="«include»"];
+  cu07 -> ext2 [style=dashed, arrowtail=vee, dir=back, label="«extend»\n(no conforme)"];
+  cu03 -> ext1 [style=dashed, arrowtail=vee, dir=back, label="«extend»\n(hoja sin firma)"];
+}

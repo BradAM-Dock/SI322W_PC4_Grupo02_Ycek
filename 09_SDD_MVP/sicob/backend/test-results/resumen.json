@@ -1,0 +1,337 @@
+{
+  "entorno": {
+    "fecha_ejecucion": "2026-12-07 14:03",
+    "version_sicob": "1.0.0",
+    "python": "3.13.18",
+    "sistema": "Linux 6.18.44-fc-v1300",
+    "base_de_datos": "SQLite en memoria (una por prueba)",
+    "datos": "sintéticos (seed + escenarios de prueba)",
+    "librerias": "FastAPI 0.115.6, SQLAlchemy 2.0.36, Pydantic 2.10.4, pytest 8.3.4"
+  },
+  "total": 97,
+  "pasan": 97,
+  "fallan": 0,
+  "duracion_total_s": 25.86,
+  "por_requisito": {
+    "ADP-01": {
+      "ficha": "T-P36",
+      "rsw": "RSW-37",
+      "total": 1,
+      "pasa": 1,
+      "nominal": 0,
+      "negativa": 0,
+      "complementaria": 1
+    },
+    "RF-01": {
+      "ficha": "T-P01",
+      "rsw": "RSW-01",
+      "total": 4,
+      "pasa": 4,
+      "nominal": 1,
+      "negativa": 3,
+      "complementaria": 0
+    },
+    "RF-02": {
+      "ficha": "T-P02",
+      "rsw": "RSW-02",
+      "total": 5,
+      "pasa": 5,
+      "nominal": 1,
+      "negativa": 4,
+      "complementaria": 0
+    },
+    "RF-03": {
+      "ficha": "T-P03",
+      "rsw": "RSW-03",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 2,
+      "complementaria": 0
+    },
+    "RF-04": {
+      "ficha": "T-P04",
+      "rsw": "RSW-04",
+      "total": 5,
+      "pasa": 5,
+      "nominal": 1,
+      "negativa": 3,
+      "complementaria": 1
+    },
+    "RF-05": {
+      "ficha": "T-P05",
+      "rsw": "RSW-05",
+      "total": 4,
+      "pasa": 4,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 2
+    },
+    "RF-06": {
+      "ficha": "T-P06",
+      "rsw": "RSW-06",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 1
+    },
+    "RF-07": {
+      "ficha": "T-P07",
+      "rsw": "RSW-07",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 1
+    },
+    "RF-08": {
+      "ficha": "T-P08",
+      "rsw": "RSW-08",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 2,
+      "complementaria": 0
+    },
+    "RF-09": {
+      "ficha": "T-P09",
+      "rsw": "RSW-09",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 2,
+      "complementaria": 0
+    },
+    "RF-10": {
+      "ficha": "T-P10",
+      "rsw": "RSW-10",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 1
+    },
+    "RF-11": {
+      "ficha": "T-P11",
+      "rsw": "RSW-11",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 0
+    },
+    "RF-12": {
+      "ficha": "T-P12",
+      "rsw": "RSW-12",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 1
+    },
+    "RF-13": {
+      "ficha": "T-P13",
+      "rsw": "RSW-13",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 0
+    },
+    "RF-14": {
+      "ficha": "T-P14",
+      "rsw": "RSW-14",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 0
+    },
+    "RF-15": {
+      "ficha": "T-P15",
+      "rsw": "RSW-15",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 1,
+      "negativa": 0,
+      "complementaria": 1
+    },
+    "RF-16": {
+      "ficha": "T-P16",
+      "rsw": "RSW-16",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 0
+    },
+    "RF-17": {
+      "ficha": "T-P17",
+      "rsw": "RSW-17",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 0
+    },
+    "RF-19": {
+      "ficha": "T-P19",
+      "rsw": "RSW-19",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 1
+    },
+    "RF-20": {
+      "ficha": "T-P20",
+      "rsw": "RSW-20",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 1,
+      "negativa": 0,
+      "complementaria": 1
+    },
+    "RF-21": {
+      "ficha": "T-P21",
+      "rsw": "RSW-21",
+      "total": 4,
+      "pasa": 4,
+      "nominal": 1,
+      "negativa": 2,
+      "complementaria": 1
+    },
+    "RF-22": {
+      "ficha": "T-P22",
+      "rsw": "RSW-22",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 0
+    },
+    "RF-23": {
+      "ficha": "T-P23",
+      "rsw": "RSW-23",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 0
+    },
+    "RF-24": {
+      "ficha": "T-P24",
+      "rsw": "RSW-24",
+      "total": 5,
+      "pasa": 5,
+      "nominal": 1,
+      "negativa": 2,
+      "complementaria": 2
+    },
+    "RF-25": {
+      "ficha": "T-P25",
+      "rsw": "RSW-25",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 2,
+      "complementaria": 0
+    },
+    "RF-26": {
+      "ficha": "T-P26",
+      "rsw": "RSW-26",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 1
+    },
+    "RF-27": {
+      "ficha": "T-P27",
+      "rsw": "RSW-27",
+      "total": 4,
+      "pasa": 4,
+      "nominal": 1,
+      "negativa": 1,
+      "complementaria": 2
+    },
+    "RF-28": {
+      "ficha": "T-P28",
+      "rsw": "RSW-28",
+      "total": 4,
+      "pasa": 4,
+      "nominal": 1,
+      "negativa": 3,
+      "complementaria": 0
+    },
+    "RNF-I-01": {
+      "ficha": "T-P32",
+      "rsw": "RSW-32",
+      "total": 2,
+      "pasa": 2,
+      "nominal": 0,
+      "negativa": 0,
+      "complementaria": 2
+    },
+    "RNF-M-01": {
+      "ficha": "T-P35",
+      "rsw": "RSW-36",
+      "total": 1,
+      "pasa": 1,
+      "nominal": 0,
+      "negativa": 0,
+      "complementaria": 1
+    },
+    "RNF-O-01": {
+      "ficha": "T-P33",
+      "rsw": "RSW-33",
+      "total": 1,
+      "pasa": 1,
+      "nominal": 0,
+      "negativa": 0,
+      "complementaria": 1
+    },
+    "RNF-P-01": {
+      "ficha": "T-P34",
+      "rsw": "RSW-34",
+      "total": 1,
+      "pasa": 1,
+      "nominal": 0,
+      "negativa": 0,
+      "complementaria": 1
+    },
+    "RNF-S-01": {
+      "ficha": "T-P29",
+      "rsw": "RSW-29",
+      "total": 4,
+      "pasa": 4,
+      "nominal": 0,
+      "negativa": 0,
+      "complementaria": 4
+    },
+    "RNF-S-02": {
+      "ficha": "T-P30",
+      "rsw": "RSW-30",
+      "total": 3,
+      "pasa": 3,
+      "nominal": 0,
+      "negativa": 0,
+      "complementaria": 3
+    },
+    "RNF-S-03": {
+      "ficha": "T-P31",
+      "rsw": "RSW-31",
+      "total": 1,
+      "pasa": 1,
+      "nominal": 0,
+      "negativa": 0,
+      "complementaria": 1
+    }
+  },
+  "rnf_p01": {
+    "muestras": 50,
+    "p95_s": 0.0111,
+    "media_s": 0.0079
+  }
+}

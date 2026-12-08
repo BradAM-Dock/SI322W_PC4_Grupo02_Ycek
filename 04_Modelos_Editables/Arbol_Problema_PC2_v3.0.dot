@@ -1,0 +1,31 @@
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.18; ranksep=0.45; bgcolor="white"; pad=0.15;
+  node [shape=box, style="rounded,filled", fontname="Carlito", fontsize=13, penwidth=1.3, color="#1F3864", margin="0.14,0.07"];
+  edge [color="#1F3864", penwidth=1.3, arrowsize=0.8];
+  subgraph causes { rank=same;
+    C05 [label="C-05 Reemplazos del turno noche\nllenan los partes de memoria", fillcolor="#E8EEF8"];
+    C06 [label="C-06 Partes con campos faltantes\n(declarado: 70 % en el turno noche)", fillcolor="#E8EEF8"];
+    C07 [label="C-07 Sin plazo formal de V°B°;\npartes acumulados 2 a 3 días", fillcolor="#E8EEF8"];
+    C18 [label="C-18 Operarios no cuadran los kilos ni\ncodifican bien MP y pigmentos (EE-04)", fillcolor="#DCE8F7", penwidth=2.0];
+    C01 [label="C-01 Mismo dato en ≥ 5 medios;\nregistro dual del scrap", fillcolor="#E8EEF8"];
+    C19 [label="C-19 Registro de ingresos de MP a cargo\nde dos personas, sin reemplazo (EE-04)", fillcolor="#DCE8F7", penwidth=2.0];
+    C09 [label="C-09 Conciliación formal del Kardex\nsolo al cierre mensual", fillcolor="#E8EEF8"];
+    C12 [label="C-12 Dueño dividido: Producción registra,\nCostos supervisa y ajusta (I)", fillcolor="#E8EEF8"];
+    C20 [label="C-20 Reingreso de prueba y fallados\nsin registro identificado (H)", fillcolor="#FFF8C5", color="#7A5C00", style="rounded,filled,dashed"];
+  }
+  PR [label="PROBLEMA CENTRAL PR-01\nLa información de producción por etapa,\nde los almacenes y del despacho de bobinas\nno llega completa, firmada, cuadrada en kilos\ny a tiempo a Almacén, Costos y Contabilidad\npara el seguimiento de consumos, mermas,\nproducción, inventario y costos", fillcolor="#F4B183", fontsize=14, margin="0.22,0.12"];
+  subgraph effects { rank=same;
+    E1 [label="Costos ajusta los partes antes\nde costear; cierre tardío", fillcolor="#FFF2CC"];
+    E2 [label="Producto en bodega con\n«stock cero» en Contasis", fillcolor="#FFF2CC"];
+    E3 [label="Ingresos de MP sin registrar\nhasta una semana (declarado)", fillcolor="#FFF2CC"];
+    E4 [label="Trasvase a Contasis de\n48–72 h (declarado)", fillcolor="#FFF2CC"];
+    E5 [label="Mermas por etapa y margen\ninexactos (referencia ≈5 % no medida)", fillcolor="#FFF2CC"];
+  }
+  R [label="Riesgo para el seguimiento del proceso\nde extremo a extremo y para decisiones\n(stock para pedidos, costo por etapa)", fillcolor="#FBE3D6"];
+  H [label="H: cumplimiento de órdenes de producción\ny de entregas no demostrado; por validar\n(Q-15, Q-16, Q-22 a Q-24)", style="rounded,dashed", color="#7F7F7F", fontcolor="#404040", fillcolor="white"];
+  {C05 C06 C07 C18 C01 C19 C09 C12 C20} -> PR;
+  PR -> {E1 E2 E3 E4 E5};
+  {E1 E2 E3 E4 E5} -> R;
+  {rank=same; R; H;}
+  R -> H [style=dashed, color="#7F7F7F"];
+}

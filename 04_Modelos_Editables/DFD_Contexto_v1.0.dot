@@ -1,0 +1,19 @@
+digraph G { rankdir=LR; nodesep=0.3; ranksep=1.4; pad=0.2;
+  node [fontname="Liberation Sans", fontsize=11]; edge [fontname="Liberation Sans", fontsize=9, color="#3B4652", arrowsize=0.7];
+  s [label="0\nSICOB", shape=circle, width=1.9, style=filled, fillcolor="#E8EEF8", color="#1F3864", penwidth=2, fontsize=15];
+  node [shape=box, style=filled, fillcolor="#F2F4F7", color="#5F6368"];
+  op [label="Operario / Asistente\nde Producción"]; jt [label="Jefatura de Planta /\nResponsable de turno"]; jp [label="Jefe de Planta"];
+  al [label="Almacén (APT y MP)\ny suplente"]; ap [label="Almacén de\nPeletizado"]; ve [label="Vendedor"];
+  co [label="Analista de Costos"]; cp [label="Compras e\nImportaciones"]; cn [label="Contador"]; ge [label="Gerente"];
+  cx [label="Contasis\n(vía Costos)", style="filled,dashed"];
+  op -> s [label="DF-01 consumo y producción"]; s -> op [label="DF-02 resultado del cierre"];
+  jt -> s [label="DF-03 V°B° / anulación / orden"]; s -> jt [label="DF-04 avisos de partes"];
+  jp -> s [label="DF-05 calibración, no conforme,\nreingreso"];
+  al -> s [label="DF-06 recepción y kilos verificados"]; al -> s [label="DF-07 movimientos de MP y lotes"];
+  s -> al [label="DF-08 saldos y diferencias"];
+  ap -> s [label="DF-09 movimientos de peletizado"];
+  ve -> s [label="DF-10 pedido y entrega"]; s -> ve [label="DF-11 disponibilidad"];
+  co -> s [label="DF-12 período y tolerancia"]; s -> co [label="DF-13 consolidado"]; s -> cx [label="DF-14 archivo de intercambio"];
+  s -> cp [label="DF-15 lotes con diferencia"]; cp -> s [label="DF-16 pedido de MP y decisión"];
+  s -> cn [label="DF-17 estado de guías"]; s -> ge [label="DF-18 indicadores"]; ge -> s [label="DF-19 orden para stock,\nsuplentes, plazos"];
+}

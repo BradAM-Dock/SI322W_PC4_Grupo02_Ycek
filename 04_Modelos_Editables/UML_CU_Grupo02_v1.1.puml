@@ -1,0 +1,78 @@
+@startuml UML_CU_Grupo02_v1.1
+' Casos de uso del SICOB — ERS candidata v0.2 — Grupo 02 (Consorcio Ycek S.A.C.)
+' v1.1: incorpora la sesión EE-04 (Contador / Asesor de Costos): Jefe de Planta en lugar del inspector,
+'       CU-13 (almacén de peletizado), CU-14 (lote importado y suplente) y «extend» de reingreso en CU-07.
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #E8EEF8
+  BorderColor #1F3864
+}
+skinparam actorStyle awesome
+
+actor "Operario /\nAsistente de Producción" as Op
+actor "Responsable de turno /\nJefatura de Planta" as Rt
+actor "Jefe de Planta" as Jp
+actor "Gerente (dueño)" as Ge
+actor "Analista de Costos" as Co
+actor "Contador" as Cn
+actor "Jefe de Almacén /\nAsistente de APT" as Al
+actor "Suplente autorizado" as Su
+actor "Asistente del\nAlmacén de Peletizado" as Pe
+actor "Vendedor\n(Ventas y Despacho)" as Ve
+actor "Contasis" as Ctx <<sistema externo>>
+
+rectangle "Frontera del SoI: SICOB" {
+  usecase "CU-01 Registrar la hoja\nde producción del turno" as CU01
+  usecase "CU-02 Firmar la hoja y\navisar pendientes" as CU02
+  usecase "CU-03 Recibir bobinas en el\nAPT y confirmar ingreso" as CU03
+  usecase "CU-04 Registrar y conciliar\nla materia prima por lote" as CU04
+  usecase "CU-05 Conciliar Kardex\ncon conteo físico" as CU05
+  usecase "CU-06 Consolidar las hojas\npor etapa para Costos" as CU06
+  usecase "CU-07 Registrar calibración,\nconformidad y reingreso" as CU07
+  usecase "CU-08 Registrar pedido y\nconsultar disponibilidad" as CU08
+  usecase "CU-09 Registrar la\norden de trabajo" as CU09
+  usecase "CU-10 Despachar y\ncerrar el pedido" as CU10
+  usecase "CU-11 Consultar\nKPI-01 y KPI-10" as CU11
+  usecase "CU-12 Consultar el estado\nde las guías de MP" as CU12
+  usecase "CU-13 Registrar movimientos\ndel almacén de peletizado" as CU13
+  usecase "CU-14 Registrar el ingreso\nde un lote importado" as CU14
+  usecase "Validar campos y\ncuadre de kilos (R2, R8)" as INC
+  usecase "Registrar recepción\npendiente de parte" as EXT1
+  usecase "Registrar reingreso\na reciclaje (R10)" as EXT2
+}
+
+Op --> CU01
+Rt --> CU02
+Jp --> CU07
+Jp --> CU09
+Ge --> CU09
+Ge --> CU11
+Co --> CU06
+Co --> CU11
+Cn --> CU12
+Al --> CU03
+Al --> CU04
+Al --> CU05
+Al --> CU14
+Al --> CU10
+Su --> CU14
+Pe --> CU13
+Ve --> CU08
+Ve --> CU10
+CU06 --> Ctx
+
+CU01 ..> INC : <<include>>
+EXT1 ..> CU03 : <<extend>>\n(hoja sin firma; solo si DEC-01)
+EXT2 ..> CU07 : <<extend>>\n(resultado no conforme)
+
+note right of CU07
+  RF-18 (detención por R6) queda Won't en v0.2:
+  R6 en conflicto con EE-04 (DEC-08).
+end note
+note right of CU14
+  El suplente solo actúa si la Gerencia
+  lo designa (DEC-07).
+end note
+@enduml

@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_Ycek_Abast_ToBe_v1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.20.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:message id="Msg_Fact_Ext" name="Factura del exterior y guía marítima" />
+  <bpmn:message id="Msg_Cont" name="Contenedor en planta y liquidación de gastos" />
+  <bpmn:message id="Msg_Pel" name="Peletizado, guía de remisión y factura" />
+  <bpmn:collaboration id="Collab_Definitions_Ycek_Abast_ToBe_v1">
+    <bpmn:participant id="P_EmpVinc" name="Empresa vinculada del grupo (Costa Rica) — pacas de polietileno reciclado" />
+    <bpmn:participant id="P_Agente" name="Agente de aduanas" />
+    <bpmn:participant id="P_Ycek_AbastTB" name="Consorcio Ycek S.A.C. — Abastecer y recepcionar materia prima con el SICOB (TO-BE v1.0)" processRef="Process_Ycek_AbastTB" />
+    <bpmn:participant id="P_Locales" name="Recicladoras locales — peletizado" />
+    <bpmn:messageFlow id="MF_1" name="Orden de compra" sourceRef="TA01" targetRef="P_EmpVinc" />
+    <bpmn:messageFlow id="MF_2" name="Factura y guía marítima" sourceRef="P_EmpVinc" targetRef="TA02" />
+    <bpmn:messageFlow id="MF_3" name="Documentos de importación" sourceRef="TA03" targetRef="P_Agente" />
+    <bpmn:messageFlow id="MF_4" name="Contenedor y liquidación de gastos" sourceRef="P_Agente" targetRef="TA05" />
+    <bpmn:messageFlow id="MF_5" name="Orden de compra" sourceRef="TA04" targetRef="P_Locales" />
+    <bpmn:messageFlow id="MF_6" name="Peletizado, guía y factura" sourceRef="P_Locales" targetRef="TA07" />
+    <bpmn:messageFlow id="MF_7" name="Reposición o nota de crédito" sourceRef="TA11" targetRef="P_EmpVinc" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Ycek_AbastTB" isExecutable="false">
+    <bpmn:laneSet id="LS_Process_Ycek_AbastTB">
+      <bpmn:lane id="L_COM" name="Compras e Importaciones">
+        <bpmn:flowNodeRef>S0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>C_G1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA11</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_ALM" name="Almacén de Scrap y Materia Prima">
+        <bpmn:flowNodeRef>TA05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A_M1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A_G0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA09</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>A_M2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_SIC" name="SICOB (Sistema de Interés)">
+        <bpmn:flowNodeRef>TA10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_G1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_M1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_COS" name="Costos y Contabilidad">
+        <bpmn:flowNodeRef>TA12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA13</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>K_G1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TA14</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>K_M1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>K_E1</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="S0" name="Reposición de materia prima requerida"><bpmn:outgoing>SF_01</bpmn:outgoing><bpmn:conditionalEventDefinition id="S0_ced"><bpmn:condition xsi:type="bpmn:tFormalExpression" /></bpmn:conditionalEventDefinition></bpmn:startEvent>
+    <bpmn:exclusiveGateway id="C_G1" name="¿Importación o compra local?"><bpmn:incoming>SF_01</bpmn:incoming><bpmn:outgoing>SF_02</bpmn:outgoing><bpmn:outgoing>SF_03</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:task id="TA01" name="TA-01 Emitir la orden de compra a la empresa vinculada"><bpmn:documentation>Sin cambio.</bpmn:documentation><bpmn:incoming>SF_02</bpmn:incoming><bpmn:outgoing>SF_04</bpmn:outgoing></bpmn:task>
+    <bpmn:receiveTask id="TA02" name="TA-02 Recibir la factura del exterior y la guía marítima" messageRef="Msg_Fact_Ext"><bpmn:documentation>Sin cambio.</bpmn:documentation><bpmn:incoming>SF_04</bpmn:incoming><bpmn:outgoing>SF_05</bpmn:outgoing></bpmn:receiveTask>
+    <bpmn:task id="TA03" name="TA-03 Contratar al agente de aduanas y pagar el IGV"><bpmn:documentation>Sin cambio.</bpmn:documentation><bpmn:incoming>SF_05</bpmn:incoming><bpmn:outgoing>SF_06</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="TA04" name="TA-04 Emitir la orden de compra a la recicladora local"><bpmn:documentation>Sin cambio.</bpmn:documentation><bpmn:incoming>SF_03</bpmn:incoming><bpmn:outgoing>SF_09</bpmn:outgoing></bpmn:task>
+    <bpmn:receiveTask id="TA05" name="TA-05 Recibir el contenedor y pesar las pacas" messageRef="Msg_Cont"><bpmn:documentation>Peso bruto.</bpmn:documentation><bpmn:incoming>SF_06</bpmn:incoming><bpmn:outgoing>SF_07</bpmn:outgoing></bpmn:receiveTask>
+    <bpmn:task id="TA06" name="TA-06 Separar alambre, cartón y basura"><bpmn:documentation>Impurezas separadas (≈300 kg por lote, E21).</bpmn:documentation><bpmn:incoming>SF_07</bpmn:incoming><bpmn:outgoing>SF_08</bpmn:outgoing></bpmn:task>
+    <bpmn:receiveTask id="TA07" name="TA-07 Recibir el peletizado y pesarlo" messageRef="Msg_Pel"><bpmn:incoming>SF_09</bpmn:incoming><bpmn:outgoing>SF_10</bpmn:outgoing></bpmn:receiveTask>
+    <bpmn:exclusiveGateway id="A_M1"><bpmn:incoming>SF_08</bpmn:incoming><bpmn:incoming>SF_10</bpmn:incoming><bpmn:outgoing>SF_11</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="A_G0" name="¿Está el encargado habitual?"><bpmn:incoming>SF_11</bpmn:incoming><bpmn:outgoing>SF_12</bpmn:outgoing><bpmn:outgoing>SF_13</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="TA08" name="TA-08 Registrar el lote en el SICOB (guía, peso bruto, impurezas, peso neto)"><bpmn:documentation>RF-09, RF-27.</bpmn:documentation><bpmn:incoming>SF_12</bpmn:incoming><bpmn:outgoing>SF_14</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="TA09" name="TA-09 Registrar el ingreso como suplente autorizado"><bpmn:documentation>RF-28 (DEC-07).</bpmn:documentation><bpmn:incoming>SF_13</bpmn:incoming><bpmn:outgoing>SF_15</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="A_M2"><bpmn:incoming>SF_14</bpmn:incoming><bpmn:incoming>SF_15</bpmn:incoming><bpmn:outgoing>SF_16</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="TA10" name="TA-10 Comparar el peso neto con lo pedido y marcar diferencias"><bpmn:documentation>RF-27.</bpmn:documentation><bpmn:incoming>SF_16</bpmn:incoming><bpmn:outgoing>SF_17</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="S_G1" name="¿Hay diferencia?"><bpmn:incoming>SF_17</bpmn:incoming><bpmn:outgoing>SF_18</bpmn:outgoing><bpmn:outgoing>SF_19</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:task id="TA11" name="TA-11 Solicitar reposición o nota de crédito"><bpmn:documentation>Decisión humana (Compras).</bpmn:documentation><bpmn:incoming>SF_18</bpmn:incoming><bpmn:outgoing>SF_20</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="S_M1"><bpmn:incoming>SF_19</bpmn:incoming><bpmn:incoming>SF_20</bpmn:incoming><bpmn:outgoing>SF_21</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="TA12" name="TA-12 Consultar en el SICOB las guías del pedido"><bpmn:documentation>RF-15 (R5, R17).</bpmn:documentation><bpmn:incoming>SF_21</bpmn:incoming><bpmn:outgoing>SF_22</bpmn:outgoing></bpmn:userTask>
+    <bpmn:task id="TA13" name="TA-13 Registrar la factura de compra en Contasis"><bpmn:documentation>Fuera del SICOB (RES-01).</bpmn:documentation><bpmn:incoming>SF_22</bpmn:incoming><bpmn:outgoing>SF_23</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="K_G1" name="¿Es importación?"><bpmn:incoming>SF_23</bpmn:incoming><bpmn:outgoing>SF_24</bpmn:outgoing><bpmn:outgoing>SF_25</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:task id="TA14" name="TA-14 Liquidar la importación con el peso neto y calcular el costo por kg"><bpmn:documentation>R13, fuera del SICOB.</bpmn:documentation><bpmn:incoming>SF_24</bpmn:incoming><bpmn:outgoing>SF_26</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="K_M1"><bpmn:incoming>SF_25</bpmn:incoming><bpmn:incoming>SF_26</bpmn:incoming><bpmn:outgoing>SF_27</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:endEvent id="K_E1" name="Materia prima registrada y valorizada"><bpmn:incoming>SF_27</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="SF_01" sourceRef="S0" targetRef="C_G1" />
+    <bpmn:sequenceFlow id="SF_02" name="Importación" sourceRef="C_G1" targetRef="TA01" />
+    <bpmn:sequenceFlow id="SF_03" name="Local" sourceRef="C_G1" targetRef="TA04" />
+    <bpmn:sequenceFlow id="SF_04" sourceRef="TA01" targetRef="TA02" />
+    <bpmn:sequenceFlow id="SF_05" sourceRef="TA02" targetRef="TA03" />
+    <bpmn:sequenceFlow id="SF_06" sourceRef="TA03" targetRef="TA05" />
+    <bpmn:sequenceFlow id="SF_07" sourceRef="TA05" targetRef="TA06" />
+    <bpmn:sequenceFlow id="SF_08" sourceRef="TA06" targetRef="A_M1" />
+    <bpmn:sequenceFlow id="SF_09" sourceRef="TA04" targetRef="TA07" />
+    <bpmn:sequenceFlow id="SF_10" sourceRef="TA07" targetRef="A_M1" />
+    <bpmn:sequenceFlow id="SF_11" sourceRef="A_M1" targetRef="A_G0" />
+    <bpmn:sequenceFlow id="SF_12" name="Sí" sourceRef="A_G0" targetRef="TA08" />
+    <bpmn:sequenceFlow id="SF_13" name="No" sourceRef="A_G0" targetRef="TA09" />
+    <bpmn:sequenceFlow id="SF_14" sourceRef="TA08" targetRef="A_M2" />
+    <bpmn:sequenceFlow id="SF_15" sourceRef="TA09" targetRef="A_M2" />
+    <bpmn:sequenceFlow id="SF_16" sourceRef="A_M2" targetRef="TA10" />
+    <bpmn:sequenceFlow id="SF_17" sourceRef="TA10" targetRef="S_G1" />
+    <bpmn:sequenceFlow id="SF_18" name="Sí" sourceRef="S_G1" targetRef="TA11" />
+    <bpmn:sequenceFlow id="SF_19" name="No" sourceRef="S_G1" targetRef="S_M1" />
+    <bpmn:sequenceFlow id="SF_20" sourceRef="TA11" targetRef="S_M1" />
+    <bpmn:sequenceFlow id="SF_21" sourceRef="S_M1" targetRef="TA12" />
+    <bpmn:sequenceFlow id="SF_22" sourceRef="TA12" targetRef="TA13" />
+    <bpmn:sequenceFlow id="SF_23" sourceRef="TA13" targetRef="K_G1" />
+    <bpmn:sequenceFlow id="SF_24" name="Sí" sourceRef="K_G1" targetRef="TA14" />
+    <bpmn:sequenceFlow id="SF_25" name="No" sourceRef="K_G1" targetRef="K_M1" />
+    <bpmn:sequenceFlow id="SF_26" sourceRef="TA14" targetRef="K_M1" />
+    <bpmn:sequenceFlow id="SF_27" sourceRef="K_M1" targetRef="K_E1" />
+    <bpmn:textAnnotation id="AN1"><bpmn:text>DEC-07: la Gerencia designa a los suplentes; el SICOB registra quién y cuándo registró (fecha de recepción frente a fecha de registro).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="AS_AN1" associationDirection="None" sourceRef="AN1" targetRef="TA09" />
+    <bpmn:textAnnotation id="AN2"><bpmn:text>RF-27: la diferencia considera las impurezas separadas; la pérdida por humedad se calcula al cerrar el lote (RF-10).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="AS_AN2" associationDirection="None" sourceRef="AN2" targetRef="TA10" />
+    <bpmn:textAnnotation id="AN3"><bpmn:text>RF-15 (R5, R17): antes de registrar la factura se verifica que todas las guías del pedido estén registradas.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="AS_AN3" associationDirection="None" sourceRef="AN3" targetRef="TA12" />
+    <bpmn:textAnnotation id="AN4"><bpmn:text>R13 fuera del SICOB: Costos usa el peso neto registrado para calcular el costo por kg.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="AS_AN4" associationDirection="None" sourceRef="AN4" targetRef="TA14" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Definitions_Ycek_Abast_ToBe_v1">
+    <bpmndi:BPMNPlane id="BPMNPlane_Definitions_Ycek_Abast_ToBe_v1" bpmnElement="Collab_Definitions_Ycek_Abast_ToBe_v1">
+      <bpmndi:BPMNShape id="P_EmpVinc_di" bpmnElement="P_EmpVinc" isHorizontal="true"><dc:Bounds x="100" y="40" width="3320" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Agente_di" bpmnElement="P_Agente" isHorizontal="true"><dc:Bounds x="770" y="150" width="770" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Ycek_AbastTB_di" bpmnElement="P_Ycek_AbastTB" isHorizontal="true"><dc:Bounds x="100" y="260" width="3320" height="935" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_COM_di" bpmnElement="L_COM" isHorizontal="true"><dc:Bounds x="130" y="260" width="3290" height="270" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_ALM_di" bpmnElement="L_ALM" isHorizontal="true"><dc:Bounds x="130" y="530" width="3290" height="275" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_SIC_di" bpmnElement="L_SIC" isHorizontal="true"><dc:Bounds x="130" y="805" width="3290" height="190" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_COS_di" bpmnElement="L_COS" isHorizontal="true"><dc:Bounds x="130" y="995" width="3290" height="200" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Locales_di" bpmnElement="P_Locales" isHorizontal="true"><dc:Bounds x="100" y="1235" width="3320" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S0_di" bpmnElement="S0" bioc:stroke="#2E7D32" bioc:fill="#E8F5E9" color:background-color="#E8F5E9" color:border-color="#2E7D32"><dc:Bounds x="222" y="304" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="185" y="345" width="110" height="42" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C_G1_di" bpmnElement="C_G1" isMarkerVisible="true" bioc:stroke="#8D6E00" bioc:fill="#FFF8E1" color:background-color="#FFF8E1" color:border-color="#8D6E00"><dc:Bounds x="315" y="297" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="280" y="264" width="120" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA01_di" bpmnElement="TA01" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="410" y="279" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA02_di" bpmnElement="TA02" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="600" y="279" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA03_di" bpmnElement="TA03" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="790" y="279" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA04_di" bpmnElement="TA04" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="410" y="427" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA05_di" bpmnElement="TA05" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="1080" y="557" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA06_di" bpmnElement="TA06" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="1270" y="557" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA07_di" bpmnElement="TA07" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="1080" y="692" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_M1_di" bpmnElement="A_M1" isMarkerVisible="true" bioc:stroke="#8D6E00" bioc:fill="#FFF8E1" color:background-color="#FFF8E1" color:border-color="#8D6E00"><dc:Bounds x="1465" y="575" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_G0_di" bpmnElement="A_G0" isMarkerVisible="true" bioc:stroke="#8D6E00" bioc:fill="#FFF8E1" color:background-color="#FFF8E1" color:border-color="#8D6E00"><dc:Bounds x="1565" y="575" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1530" y="542" width="120" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA08_di" bpmnElement="TA08" bioc:stroke="#1F4E79" bioc:fill="#DCEBFA" color:background-color="#DCEBFA" color:border-color="#1F4E79"><dc:Bounds x="1660" y="555" width="150" height="90" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA09_di" bpmnElement="TA09" bioc:stroke="#1F4E79" bioc:fill="#DCEBFA" color:background-color="#DCEBFA" color:border-color="#1F4E79"><dc:Bounds x="1660" y="692" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_M2_di" bpmnElement="A_M2" isMarkerVisible="true" bioc:stroke="#8D6E00" bioc:fill="#FFF8E1" color:background-color="#FFF8E1" color:border-color="#8D6E00"><dc:Bounds x="1855" y="575" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA10_di" bpmnElement="TA10" bioc:stroke="#0D3B66" bioc:fill="#BFDDF7" color:background-color="#BFDDF7" color:border-color="#0D3B66"><dc:Bounds x="1950" y="824" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_G1_di" bpmnElement="S_G1" isMarkerVisible="true" bioc:stroke="#8D6E00" bioc:fill="#FFF8E1" color:background-color="#FFF8E1" color:border-color="#8D6E00"><dc:Bounds x="2145" y="842" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2110" y="897" width="120" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA11_di" bpmnElement="TA11" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="2240" y="279" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_M1_di" bpmnElement="S_M1" isMarkerVisible="true" bioc:stroke="#8D6E00" bioc:fill="#FFF8E1" color:background-color="#FFF8E1" color:border-color="#8D6E00"><dc:Bounds x="2435" y="842" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA12_di" bpmnElement="TA12" bioc:stroke="#1F4E79" bioc:fill="#DCEBFA" color:background-color="#DCEBFA" color:border-color="#1F4E79"><dc:Bounds x="2530" y="1014" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA13_di" bpmnElement="TA13" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="2720" y="1014" width="150" height="86" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K_G1_di" bpmnElement="K_G1" isMarkerVisible="true" bioc:stroke="#8D6E00" bioc:fill="#FFF8E1" color:background-color="#FFF8E1" color:border-color="#8D6E00"><dc:Bounds x="2915" y="1032" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2880" y="1013" width="120" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TA14_di" bpmnElement="TA14" bioc:stroke="#5F6368" bioc:fill="#F5F5F5" color:background-color="#F5F5F5" color:border-color="#5F6368"><dc:Bounds x="3010" y="1012" width="150" height="90" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K_M1_di" bpmnElement="K_M1" isMarkerVisible="true" bioc:stroke="#8D6E00" bioc:fill="#FFF8E1" color:background-color="#FFF8E1" color:border-color="#8D6E00"><dc:Bounds x="3205" y="1032" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K_E1_di" bpmnElement="K_E1" bioc:stroke="#B71C1C" bioc:fill="#FDECEC" color:background-color="#FDECEC" color:border-color="#B71C1C"><dc:Bounds x="3312" y="1039" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="3275" y="1080" width="110" height="42" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AN1_di" bpmnElement="AN1" bioc:stroke="#7A5C00" bioc:fill="#FFF8C5" color:background-color="#FFF8C5" color:border-color="#7A5C00"><dc:Bounds x="1610" y="810" width="250" height="62" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AN2_di" bpmnElement="AN2" bioc:stroke="#2F4F7F" bioc:fill="#EEF3FB" color:background-color="#EEF3FB" color:border-color="#2F4F7F"><dc:Bounds x="1930" y="922" width="250" height="58" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AN3_di" bpmnElement="AN3" bioc:stroke="#2F4F7F" bioc:fill="#EEF3FB" color:background-color="#EEF3FB" color:border-color="#2F4F7F"><dc:Bounds x="2505" y="1112" width="245" height="58" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AN4_di" bpmnElement="AN4" bioc:stroke="#2F4F7F" bioc:fill="#EEF3FB" color:background-color="#EEF3FB" color:border-color="#2F4F7F"><dc:Bounds x="3025" y="1115" width="230" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SF_01_di" bpmnElement="SF_01">
+        <di:waypoint x="258" y="322" />
+        <di:waypoint x="315" y="322" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_02_di" bpmnElement="SF_02">
+        <di:waypoint x="365" y="322" />
+        <di:waypoint x="410" y="322" />
+        <bpmndi:BPMNLabel><dc:Bounds x="371" y="304" width="26" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_03_di" bpmnElement="SF_03">
+        <di:waypoint x="340" y="347" />
+        <di:waypoint x="340" y="470" />
+        <di:waypoint x="410" y="470" />
+        <bpmndi:BPMNLabel><dc:Bounds x="345" y="353" width="26" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_04_di" bpmnElement="SF_04">
+        <di:waypoint x="560" y="322" />
+        <di:waypoint x="600" y="322" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_05_di" bpmnElement="SF_05">
+        <di:waypoint x="750" y="322" />
+        <di:waypoint x="790" y="322" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_06_di" bpmnElement="SF_06">
+        <di:waypoint x="940" y="322" />
+        <di:waypoint x="1155" y="322" />
+        <di:waypoint x="1155" y="557" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_07_di" bpmnElement="SF_07">
+        <di:waypoint x="1230" y="600" />
+        <di:waypoint x="1270" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_08_di" bpmnElement="SF_08">
+        <di:waypoint x="1420" y="600" />
+        <di:waypoint x="1465" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_09_di" bpmnElement="SF_09">
+        <di:waypoint x="510" y="513" />
+        <di:waypoint x="510" y="735" />
+        <di:waypoint x="1080" y="735" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_10_di" bpmnElement="SF_10">
+        <di:waypoint x="1230" y="735" />
+        <di:waypoint x="1490" y="735" />
+        <di:waypoint x="1490" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_11_di" bpmnElement="SF_11">
+        <di:waypoint x="1515" y="600" />
+        <di:waypoint x="1565" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_12_di" bpmnElement="SF_12">
+        <di:waypoint x="1615" y="600" />
+        <di:waypoint x="1660" y="600" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1621" y="582" width="26" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_13_di" bpmnElement="SF_13">
+        <di:waypoint x="1590" y="625" />
+        <di:waypoint x="1590" y="735" />
+        <di:waypoint x="1660" y="735" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1595" y="631" width="26" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_14_di" bpmnElement="SF_14">
+        <di:waypoint x="1810" y="600" />
+        <di:waypoint x="1855" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_15_di" bpmnElement="SF_15">
+        <di:waypoint x="1810" y="735" />
+        <di:waypoint x="1880" y="735" />
+        <di:waypoint x="1880" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_16_di" bpmnElement="SF_16">
+        <di:waypoint x="1880" y="625" />
+        <di:waypoint x="1880" y="867" />
+        <di:waypoint x="1950" y="867" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_17_di" bpmnElement="SF_17">
+        <di:waypoint x="2100" y="867" />
+        <di:waypoint x="2145" y="867" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_18_di" bpmnElement="SF_18">
+        <di:waypoint x="2170" y="842" />
+        <di:waypoint x="2170" y="322" />
+        <di:waypoint x="2240" y="322" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2175" y="820" width="26" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_19_di" bpmnElement="SF_19">
+        <di:waypoint x="2195" y="867" />
+        <di:waypoint x="2435" y="867" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2201" y="849" width="26" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_20_di" bpmnElement="SF_20">
+        <di:waypoint x="2390" y="322" />
+        <di:waypoint x="2460" y="322" />
+        <di:waypoint x="2460" y="842" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_21_di" bpmnElement="SF_21">
+        <di:waypoint x="2460" y="892" />
+        <di:waypoint x="2460" y="1057" />
+        <di:waypoint x="2530" y="1057" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_22_di" bpmnElement="SF_22">
+        <di:waypoint x="2680" y="1057" />
+        <di:waypoint x="2720" y="1057" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_23_di" bpmnElement="SF_23">
+        <di:waypoint x="2870" y="1057" />
+        <di:waypoint x="2915" y="1057" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_24_di" bpmnElement="SF_24">
+        <di:waypoint x="2965" y="1057" />
+        <di:waypoint x="3010" y="1057" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2971" y="1039" width="26" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_25_di" bpmnElement="SF_25">
+        <di:waypoint x="2940" y="1082" />
+        <di:waypoint x="2940" y="1112" />
+        <di:waypoint x="3230" y="1112" />
+        <di:waypoint x="3230" y="1082" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2945" y="1088" width="26" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_26_di" bpmnElement="SF_26">
+        <di:waypoint x="3160" y="1057" />
+        <di:waypoint x="3205" y="1057" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_27_di" bpmnElement="SF_27">
+        <di:waypoint x="3255" y="1057" />
+        <di:waypoint x="3312" y="1057" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_1_di" bpmnElement="MF_1">
+        <di:waypoint x="485" y="279" />
+        <di:waypoint x="485" y="110" />
+        <bpmndi:BPMNLabel><dc:Bounds x="325" y="204" width="150" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_2_di" bpmnElement="MF_2">
+        <di:waypoint x="675" y="110" />
+        <di:waypoint x="675" y="279" />
+        <bpmndi:BPMNLabel><dc:Bounds x="525" y="204" width="150" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_3_di" bpmnElement="MF_3">
+        <di:waypoint x="865" y="279" />
+        <di:waypoint x="865" y="220" />
+        <bpmndi:BPMNLabel><dc:Bounds x="871" y="240" width="150" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_4_di" bpmnElement="MF_4">
+        <di:waypoint x="1185" y="220" />
+        <di:waypoint x="1185" y="557" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1191" y="378" width="150" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_5_di" bpmnElement="MF_5">
+        <di:waypoint x="460" y="513" />
+        <di:waypoint x="460" y="1235" />
+        <bpmndi:BPMNLabel><dc:Bounds x="325" y="553" width="150" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_6_di" bpmnElement="MF_6">
+        <di:waypoint x="1155" y="1235" />
+        <di:waypoint x="1155" y="778" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1161" y="996" width="150" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_7_di" bpmnElement="MF_7">
+        <di:waypoint x="2315" y="279" />
+        <di:waypoint x="2315" y="110" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2321" y="184" width="150" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AS_AN1_di" bpmnElement="AS_AN1"><di:waypoint x="1735" y="810" /><di:waypoint x="1735" y="778" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AS_AN2_di" bpmnElement="AS_AN2"><di:waypoint x="2055" y="922" /><di:waypoint x="2055" y="910" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AS_AN3_di" bpmnElement="AS_AN3"><di:waypoint x="2628" y="1112" /><di:waypoint x="2628" y="1100" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AS_AN4_di" bpmnElement="AS_AN4"><di:waypoint x="3140" y="1115" /><di:waypoint x="3140" y="1102" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

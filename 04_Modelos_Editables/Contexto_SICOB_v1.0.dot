@@ -1,0 +1,46 @@
+
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.22; ranksep=0.9; pad=0.2; compound=true;
+  node [fontname="Liberation Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#F2F4F7", color="#5F6368", penwidth=1.2];
+  edge [fontname="Liberation Sans", fontsize=10, color="#4A4F57", arrowsize=0.75];
+  prov [label="Proveedores\n(empresa vinculada en Costa Rica,\nrecicladoras locales, resina virgen)", style="rounded,dashed", fillcolor="white"];
+  cli  [label="Cliente\n(pedido; bobinas, guía, factura)", style="rounded,dashed", fillcolor="white"];
+  subgraph cluster_p { label="Personas con rol en el SICOB (fuera del SoI)"; fontname="Liberation Sans"; fontsize=12; style="dashed"; color="#9AA0A6";
+    op  [label="Operario / Asistente\nde Producción"];
+    rt  [label="Responsable de turno /\nJefatura de Planta"];
+    jp  [label="Jefe de Planta\n(calibración y conformidad)"];
+    alm [label="Jefe de Almacén /\nAsistente de APT"];
+    ape [label="Asistente del\nAlmacén de Peletizado"];
+    sup [label="Suplente autorizado\n(registro de ingresos)"];
+    ven [label="Vendedor\n(Ventas y Despacho)"];
+    cos [label="Analista de Costos"];
+    cnt [label="Contador"];
+    ger [label="Gerente (dueño)"];
+    com [label="Compras e\nImportaciones"];
+  }
+  subgraph cluster_s { label="SoI: SICOB (Sistema de Información de Control de Bobinas)"; fontname="Liberation Sans"; fontsize=13; style="rounded,filled";
+    fillcolor="#E8EEF8"; color="#1F3864"; penwidth=2;
+    sicob [label="Hojas de producción por etapa y cuadre de kilos\nFirma, plazo y avisos de pendientes\nRecepción en el APT con kilos verificados y Kardex\nMateria prima por lote, lote importado y suplencia\nAlmacén intermedio de peletizado\nCalibración, conformidad y reingreso a reciclaje\nConsolidado por etapa para Costos\nPedido, orden de trabajo, despacho y entrega",
+           fillcolor="white", color="#1F3864", fontsize=12];
+  }
+  contasis [label="Contasis\n(sistema contable existente, RES-01)", fillcolor="#FFF2CC", color="#8D6E00"];
+  comp [label="Sistema de comprobantes\n(facturación; SIRE/SUNAT, RES-02)", style="rounded,dashed", fillcolor="white"];
+  bal [label="Balanza\n(sin interfaz, IF-07)", style="rounded,dashed", fillcolor="white"];
+  prov -> alm [label="materia prima,\nguía y factura", style=dashed];
+  cli -> ven [label="pedido", style=dashed];
+  op -> sicob [label="IF-02 hoja de producción"];
+  rt -> sicob [label="firma V°B°"];
+  jp -> sicob [label="IF-04 calibración,\nconformidad, reingreso"];
+  alm -> sicob [label="IF-03 lotes, recepción,\nKardex, conteo"];
+  ape -> sicob [label="IF-03 ingreso y salida\nde peletizado"];
+  sup -> sicob [label="ingreso como suplente\n(DEC-07)"];
+  ven -> sicob [label="IF-05 pedido,\ndisponibilidad, entrega"];
+  cos -> sicob [label="solicita consolidado;\ntolerancia de cuadre"];
+  cnt -> sicob [label="consulta guías"];
+  ger -> sicob [label="orden para stock; KPI;\nautoriza suplentes"];
+  rt -> sicob [label="IF-06 aviso de pendientes", style=dashed, dir=back];
+  com -> sicob [label="IF-08 diferencia por lote", style=dashed, dir=back];
+  sicob -> contasis [label="IF-01 archivo de consolidado\n(vía Costos)"];
+  ven -> comp [label="comprobante\n(fuera del SICOB)", style=dashed];
+  bal -> alm [label="peso leído y digitado", style=dashed];
+}

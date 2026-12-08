@@ -1,0 +1,29 @@
+digraph G { rankdir=TB; nodesep=0.35; ranksep=0.75; pad=0.2; newrank=true;
+  node [fontname="Liberation Sans", fontsize=10.5]; edge [fontname="Liberation Sans", fontsize=8.5, color="#3B4652", arrowsize=0.65];
+  node [shape=circle, style=filled, fillcolor="#E8EEF8", color="#1F3864", penwidth=1.6, width=1.25, fixedsize=true];
+  p1 [label="1\nRegistrar\nhoja"]; p2 [label="2\nVerificar\ny firmar"]; p3 [label="3\nGestionar\nalmacenes"];
+  p4 [label="4\nCalidad y\nreciclaje"]; p5 [label="5\nPedidos y\ndespacho"]; p6 [label="6\nConsolidar e\nindicadores"];
+  p7 [label="7\nAvisos y\nauditoría"];
+  node [shape=record, style=filled, fillcolor="#FFF8E1", color="#8D6E00", penwidth=1, width=1.6, fixedsize=false, fontsize=10];
+  a1 [label="A1|Hojas de producción"]; a2 [label="A2|Kardex (APT, MP, peletizado)"]; a3 [label="A3|Lotes y pedidos de MP"];
+  a4 [label="A4|Pedidos y órdenes"]; a5 [label="A5|Calidad"]; a6 [label="A6|Consolidados"]; a7 [label="A7|Auditoría, avisos y parámetros"];
+  node [shape=box, style=filled, fillcolor="#F2F4F7", color="#5F6368", width=1.4, fontsize=10];
+  op [label="Operario"]; jt [label="Jefatura de\nPlanta"]; jp [label="Jefe de\nPlanta"]; al [label="Almacén"]; ve [label="Vendedor"];
+  co [label="Costos"]; cp [label="Compras"]; ge [label="Gerente"];
+  ap [label="Almacén de
+Peletizado"]; cn [label="Contador"]; cx [label="Contasis
+(vía Costos)", style="filled,dashed"];
+  op -> p1 [label="DF-01"]; p1 -> a1 [label="DF-20 hoja"]; a1 -> p2 [label="DF-21"]; p2 -> op [label="DF-02"];
+  jt -> p2 [label="DF-03"]; p2 -> a1 [label="DF-22 estado y firma"];
+  a1 -> p3 [label="DF-23 hoja firmada"]; al -> p3 [label="DF-06, DF-07"]; p3 -> a2 [label="DF-24 movimiento"];
+  p3 -> a3 [label="DF-25 lote"]; p3 -> al [label="DF-08"];
+  jp -> p4 [label="DF-05"]; p4 -> a5 [label="DF-26"]; p4 -> a2 [label="DF-27 salida no conforme /\ningreso scrap"];
+  ve -> p5 [label="DF-10"]; jt -> p5 [label="DF-03 orden"]; ge -> p5 [label="DF-19 orden stock"]; p5 -> a4 [label="DF-28"];
+  a2 -> p5 [label="DF-29 saldo"]; p5 -> ve [label="DF-11"];
+  co -> p6 [label="DF-12"]; a1 -> p6 [label="DF-30 hojas cuadradas"]; p6 -> a6 [label="DF-31"]; p6 -> co [label="DF-13"]; p6 -> cx [label="DF-14"];
+  ap -> p3 [label="DF-09"]; p3 -> cn [label="DF-17"]; ge -> p7 [label="DF-19 suplentes,
+plazos"];
+  p6 -> ge [label="DF-18"];
+  a1 -> p7 [label="DF-32 hojas vencidas"]; a3 -> p7 [label="DF-33 lotes con\ndiferencia"]; p7 -> jt [label="DF-04"]; p7 -> cp [label="DF-15"];
+  p7 -> a7 [label="DF-34 registro"]; cp -> p3 [label="DF-16"];
+}
